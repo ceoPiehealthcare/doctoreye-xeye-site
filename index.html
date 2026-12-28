@@ -48,32 +48,16 @@ h1{font-size:clamp(58px,11vw,176px);line-height:.98}
 <header><a class="logo" href="#top">닥터아이 X-EYE</a><a class="go" href="#contact">도입 문의</a></header>
 <main id="top">
 <section class="dive" id="dive">
-<div class="stage" id="stage"><canvas id="cv" role="img" aria-label="홍채를 지나 눈 속 망막으로 들어가는 3D 장면"></canvas><small>그래픽이며 실제 분석 화면이 아닙니다</small></div>
+<div class="stage" id="stage"><canvas id="cv" role="img" aria-label="홍채를 지나 눈 속 망막으로 들어가는 3D 장면"></canvas><small>이해를 돕는 그래픽이며, X-EYE의 실제 분석 화면이나 결과가 아닙니다</small></div>
 <ol class="fly">
 <li><div><h1>눈 안을<br>읽는 AI</h1><p>닥터아이 X-EYE. 아래로 내려 눈 속으로 들어가 보세요.</p></div></li>
-<li><div><h2>동공 너머에 몸속이 보입니다</h2><p>몸을 열지 않고 혈관과 시신경을 바로 볼 수 있는 곳, 망막입니다.</p></div></li>
-<li><div><h2>AI가 망막을 읽습니다</h2><p>안저사진 한 장을 수 초 안에 분석해 네 가지 안질환의 의심 소견을 찾고, 의료진의 판단을 돕습니다.</p></div></li>
+<li><div><h2>동공 너머에 망막이 있습니다</h2><p>몸을 열지 않고 혈관과 시신경을 바로 볼 수 있는 곳입니다.</p></div></li>
+<li><div><h2>AI가 망막을 읽습니다</h2><p>안저사진을 분석해 네 가지 안질환의 의심 소견을 찾고, 의료진의 판단을 돕습니다.</p></div></li>
 <li><div><h3>황반변성</h3><b>시력의 중심, 황반을 봅니다</b><p>황반이 손상되는 질환입니다. 글자가 휘어 보이거나 가운데가 흐려질 수 있습니다.</p></div></li>
 <li><div><h3>당뇨망막병증</h3><b>망막 전체의 혈관을 봅니다</b><p>당뇨로 망막 혈관이 손상되는 합병증입니다. 초기에는 증상이 없는 경우가 많아 정기적인 안저검사가 권장됩니다.</p></div></li>
 <li><div><h3>녹내장</h3><b>시신경이 모이는 자리를 봅니다</b><p>시신경이 손상되며 시야가 좁아집니다. 상당히 진행될 때까지 스스로 알아차리기 어렵습니다.</p></div></li>
 <li><div><h3>망막전막</h3><b>황반 표면의 얇은 막을 봅니다</b><p>황반 위에 막이 생기는 질환입니다. 막이 수축하면 사물이 찌그러져 보일 수 있습니다.</p></div></li>
 </ol></section>
-<style>
-.lab{background:var(--fire);color:#1a0702}
-.lab .n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,88px);margin-top:clamp(48px,7vw,110px)}
-.lab strong{display:block;font-size:clamp(64px,13vw,210px);line-height:.95;letter-spacing:-.06em;font-weight:700;white-space:nowrap}
-.lab .n span{display:block;margin-top:14px;font-size:clamp(18px,1.7vw,23px);font-weight:500}
-.lab ul{margin-top:clamp(56px,8vw,120px);border-top:2px solid #1a0702}
-.lab li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 32px;padding:22px 0;border-bottom:1px solid #1a070266;font-size:clamp(18px,1.6vw,22px)}.lab li b{font-weight:700}
-@media(max-width:640px){.lab .n,.lab li{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="pad lab"><h2>한국의 의료 데이터로 망막 AI를 연구합니다</h2>
-<div class="n"><div><strong>100만</strong><span>서울대학교병원 공동연구 안저영상</span></div><div><strong>40만</strong><span>함께 연구하는 MRI, MRA, CT, 초음파 영상</span></div></div>
-<ul><li><b>AAAI 2026</b><span>판단 근거를 보여주는 설명가능 AI 연구 REMEDIS 발표, IAAI 트랙</span></li>
-<li><b>MLSP 2026</b><span>안저영상 분류 모델 연구 포스터 발표</span></li>
-<li><b>부총리 겸 과학기술정보통신부 장관 표창</b><span>2026년 9월, 기술개발인의 날</span></li>
-<li><b>중소벤처기업부 장관상</b><span>2025년 9월</span></li></ul></section>
-
 <style>
 .vis{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
 .vis img{position:absolute;width:max(120vw,1150px);max-width:none;left:50%;top:-8%;transform:translateX(-32%)}
@@ -81,7 +65,7 @@ h1{font-size:clamp(58px,11vw,176px);line-height:.98}
 .vis>div{position:relative;z-index:1}.vis h2{font-size:clamp(44px,8.6vw,132px);max-width:9.5em}
 .vis p{margin-top:clamp(24px,3vw,44px);font-size:clamp(18px,1.6vw,22px)}
 </style>
-<section class="pad vis"><img src="iris.jpg" alt="" loading="lazy"><div><h2>세상 모든 인류의 건강을 미리 체크하자</h2><p>파이헬스케어 대표이사 이영규</p></div></section>
+<section class="pad vis"><img src="iris.jpg" alt="" loading="lazy"><div><h2>세상 모든 인류의 건강을 미리 체크하자</h2><p>파이헬스케어의 비전</p></div></section>
 
 <style>
 .use{background:#fff6f0;color:#1a0702}
@@ -93,11 +77,11 @@ h1{font-size:clamp(58px,11vw,176px);line-height:.98}
 @media(max-width:640px){.use dl,.use .ok{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="pad use"><h2>오늘의 진료실에 들어갑니다</h2>
-<dl><div><dt>쓰던 카메라 그대로</dt><dd>특정 브랜드에 묶이지 않도록 여러 제조사의 안저카메라 영상을 지원합니다.</dd></div>
-<div><dt>의료영상 표준 DICOM</dt><dd>병원에서 쓰는 의료영상 표준 형식을 지원합니다.</dd></div>
-<div><dt>사진 품질부터 확인</dt><dd>분석에 적합한 사진인지 먼저 살펴 재촬영 판단을 돕습니다.</dd></div>
-<div><dt>카메라 안의 AI</dt><dd>안저카메라에 AI를 탑재하는 온디바이스 방식으로도 구성할 수 있습니다.</dd></div></dl>
-<div class="ok"><strong>식품의약품안전처<br>제조허가 제26-1호</strong><div><p>ISO 13485, ISO 27001, ISO 27017, ISO 27701 인증과 의료기기 GMP를 갖췄습니다.</p><p><b>X-EYE의 분석 결과는 1차 선별을 돕는 참고 자료이며 확정 진단을 대신하지 않습니다.</b></p></div></div></section>
+<dl><div><dt>안저 촬영</dt><dd>의료기관에서 안저카메라로 망막 사진을 찍습니다.</dd></div>
+<div><dt>AI 분석</dt><dd>X-EYE가 사진에서 네 가지 안질환의 의심 소견을 찾습니다.</dd></div>
+<div><dt>의료진 확인</dt><dd>의료진이 결과를 확인하고 추가 검사나 안과 진료 여부를 판단합니다.</dd></div>
+<div><dt>안과 진료</dt><dd>분석 결과와 관계없이 증상이 있으면 안과 진료를 받아야 합니다.</dd></div></dl>
+<div class="ok"><strong>식품의약품안전처<br>제조허가 D제허 26-1호</strong><div><p>파이헬스케어는 ISO 13485, ISO 27001, ISO 27017, ISO 27701 인증을 보유하고 있습니다.</p><p><b>X-EYE의 분석 결과는 1차 선별을 돕는 참고 자료이며 확정 진단을 대신하지 않습니다.</b></p></div></div></section>
 
 <style>
 .con{background:var(--mint);color:#04211b}

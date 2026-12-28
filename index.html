@@ -239,7 +239,7 @@ start().catch(e=>{console.error(e);cv.style.display='none'})}
 </script>
 <script>
 /* 도입 문의: 아래 주소를 넣으면 사이트에서 바로 메일이 발송됩니다. 비어 있으면 메일 앱을 엽니다. */
-{const ENDPOINT='',TO='contact@pie-healthcare.com',$=i=>document.getElementById(i),f=$('ask'),E=f.elements,L={org:'기관명',who:'담당자',tel:'연락처',mail:'이메일',cam:'안저카메라',vol:'월 예상 검사 건수',msg:'문의 내용'};
+{const ENDPOINT='https://script.google.com/macros/s/AKfycbw8vGa3-EtDStyCY1YRp--3V8lliDu_3I8Xdk8tRq6ShWUvqJ_lZvVbzHf8v6EoGLRT/exec',TO='contact@pie-healthcare.com',$=i=>document.getElementById(i),f=$('ask'),E=f.elements,L={org:'기관명',who:'담당자',tel:'연락처',mail:'이메일',cam:'안저카메라',vol:'월 예상 검사 건수',msg:'문의 내용'};
 if(ENDPOINT){$('agree').hidden=false;$('note').hidden=true;$('send').textContent='문의 보내기'}
 const val=k=>E[k].value.trim(),text=()=>Object.keys(L).map(k=>L[k]+': '+(val(k)||'-')).join('\n'),say=(t)=>{$('res').textContent=t};
 const bad=(k,t)=>{E[k].setAttribute('aria-invalid','true');E[k].focus();say(t);return false};

@@ -91,10 +91,28 @@ h1{font-size:clamp(58px,11vw,176px);line-height:.98}
 .con a{display:block;width:fit-content;max-width:100%;font-size:clamp(25px,5.4vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1.25;text-decoration:none;overflow-wrap:anywhere}
 .con a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
 .con address{font-style:normal;margin-top:clamp(40px,6vw,88px)}.con p{margin-top:22px;max-width:32em;font-weight:500}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px clamp(32px,6vw,110px);align-items:start}.con h2{font-size:clamp(36px,4.6vw,70px)}.con .cg a{font-size:clamp(20px,2vw,30px);line-height:1.6}.con address{margin-top:clamp(24px,3vw,44px)}
+form{color-scheme:light;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.w{grid-column:1/-1}.f label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}form i{font-style:normal;font-weight:500;font-size:14px;margin-left:4px;color:#04473a}
+form input:not([type=checkbox]),form select,form textarea{width:100%;min-height:54px;padding:12px 14px;border:2px solid #04211b;border-radius:10px;background:#fff;color:#04211b;font-family:inherit;font-size:17px;font-weight:500;line-height:1.5}form textarea{display:block;resize:vertical}form [aria-invalid=true]{border-color:#b3140c;box-shadow:0 0 0 2px #b3140c}
+form :focus-visible{outline:3px solid #04211b;outline-offset:3px}form .hp{position:absolute;left:-9999px;width:1px!important;min-height:0!important;height:1px;padding:0!important}
+.agree label{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}.agree input{width:24px;height:24px;flex:none;accent-color:#04211b}.con .agree p,.con .nt{margin-top:8px;font-size:15px;line-height:1.6;max-width:none}
+#send,#copy{width:100%;min-height:60px;border:0;border-radius:10px;background:#04211b;color:#fff;font-family:inherit;font-size:19px;font-weight:700;line-height:1;cursor:pointer}#send:disabled{opacity:.6;cursor:wait}#copy{background:none;color:#04211b;border:2px solid #04211b;margin-top:12px;min-height:52px;font-size:17px}.con .rs{font-weight:700;margin-top:14px;max-width:none}.con .rs:empty{display:none}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.stage small{left:var(--g);right:var(--g);bottom:14px;line-height:1.45}.fly li>div{padding-bottom:84px}}
 footer{padding:32px var(--g) 44px;font-size:14px;color:var(--soft)}
 </style>
-<section class="pad con" id="contact"><h2>함께 시작할 병원을 찾습니다</h2><p>기관명과 사용 중인 안저카메라 모델, 월 예상 검사 건수를 알려주세요.</p>
-<address><a href="tel:+82312527266">031-252-7266</a><a href="mailto:contact@pie-healthcare.com">contact@pie-healthcare.com</a></address></section>
+<section class="pad con" id="contact"><div class="cg"><div><h2>함께 시작할 병의원을 찾습니다</h2><p>아래에 적어 보내주시면 담당자가 확인하고 연락드립니다.</p>
+<address><a href="tel:+82312527266">031-252-7266</a><a href="mailto:contact@pie-healthcare.com">contact@pie-healthcare.com</a></address></div>
+<form id="ask" novalidate><div class="f"><label for="q-org">기관명 <i>필수</i></label><input id="q-org" name="org" required maxlength="80" autocomplete="organization"></div>
+<div class="f"><label for="q-who">담당자 성함 <i>필수</i></label><input id="q-who" name="who" required maxlength="40" autocomplete="name"></div>
+<div class="f"><label for="q-tel">연락처 <i>필수</i></label><input id="q-tel" name="tel" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel"></div>
+<div class="f"><label for="q-mail">이메일</label><input id="q-mail" name="mail" type="email" inputmode="email" maxlength="100" autocomplete="email"></div>
+<div class="f"><label for="q-cam">사용 중인 안저카메라</label><input id="q-cam" name="cam" maxlength="80" placeholder="모델명, 없으면 없음"></div>
+<div class="f"><label for="q-vol">월 예상 검사 건수</label><select id="q-vol" name="vol"><option>미정</option><option>50건 미만</option><option>50~200건</option><option>200~500건</option><option>500건 이상</option></select></div>
+<div class="f w"><label for="q-msg">문의 내용</label><textarea id="q-msg" name="msg" rows="4" maxlength="1500"></textarea></div>
+<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="w agree" id="agree" hidden><label><input type="checkbox" name="ok"> <span>개인정보 수집과 이용에 동의합니다 <i>필수</i></span></label><p>수집 항목: 기관명, 성함, 연락처, 이메일, 안저카메라, 검사 건수, 문의 내용. 목적: 도입 문의 답변. 보관: 접수일부터 1년 뒤 삭제. 전송과 보관에 Google 서비스를 사용합니다. 동의하지 않으셔도 되며, 그때는 전화로 문의해 주세요. 환자 정보는 적지 마세요.</p></div>
+<div class="w"><button type="submit" id="send">메일로 보내기</button><p id="note" class="nt">누르면 메일 앱에 내용이 채워집니다. 거기서 보내기를 한 번 더 눌러 주세요. 환자 정보는 적지 마세요.</p><p id="res" class="rs" role="status"></p><button type="button" id="copy" hidden>적은 내용 복사</button></div></form></div></section>
 </main>
 <footer><p>파이헬스케어(주) · 대표이사 이영규 · 사업자등록번호 <span style="white-space:nowrap">124-87-49047</span> · 경기도 수원시 장안구 수성로 343</p><p>이 제품은 의료기기입니다. 사용 전 사용상의 주의사항과 사용방법을 확인하십시오. 페이지의 눈 이미지는 그래픽입니다.</p></footer>
 <script>
@@ -218,6 +236,18 @@ async function start(){
  cv.addEventListener('webglcontextlost',()=>{vis=false;cv.style.display='none';stage.classList.remove('on')});
  const io=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;go()});io.observe(stage);go()}
 start().catch(e=>{console.error(e);cv.style.display='none'})}
+</script>
+<script>
+/* 도입 문의: 아래 주소를 넣으면 사이트에서 바로 메일이 발송됩니다. 비어 있으면 메일 앱을 엽니다. */
+{const ENDPOINT='',TO='contact@pie-healthcare.com',$=i=>document.getElementById(i),f=$('ask'),E=f.elements,L={org:'기관명',who:'담당자',tel:'연락처',mail:'이메일',cam:'안저카메라',vol:'월 예상 검사 건수',msg:'문의 내용'};
+if(ENDPOINT){$('agree').hidden=false;$('note').hidden=true;$('send').textContent='문의 보내기'}
+const val=k=>E[k].value.trim(),text=()=>Object.keys(L).map(k=>L[k]+': '+(val(k)||'-')).join('\n'),say=(t)=>{$('res').textContent=t};
+const bad=(k,t)=>{E[k].setAttribute('aria-invalid','true');E[k].focus();say(t);return false};
+const check=()=>{for(const e of f.querySelectorAll('[aria-invalid]'))e.removeAttribute('aria-invalid');for(const[k,t]of[['org','기관명을'],['who','담당자 성함을'],['tel','연락처를']])if(!val(k))return bad(k,t+' 적어 주세요.');if(val('tel').replace(/\D/g,'').length<8)return bad('tel','연락처 숫자를 다시 확인해 주세요.');if(val('mail')&&!E.mail.validity.valid)return bad('mail','이메일 주소를 다시 확인해 주세요.');if(ENDPOINT&&!E.ok.checked)return bad('ok','개인정보 수집과 이용에 동의해 주세요.');return true};
+f.addEventListener('submit',async ev=>{ev.preventDefault();if(!check())return;const sub='[도입 문의] '+val('org');
+if(!ENDPOINT){$('copy').hidden=false;say('메일 앱에서 보내기를 눌러야 접수됩니다. 메일 앱이 열리지 않으면 내용을 복사해 '+TO+'로 보내거나 031-252-7266으로 전화해 주세요.');location.href='mailto:'+TO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(text());return}
+const b=$('send');b.disabled=true;b.textContent='보내는 중';say('');try{const d={site:E.site.value,ok:true};for(const k in L)d[k]=val(k);const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}),j=await r.json();if(!j.ok)throw 0;f.reset();$('copy').hidden=true;say('문의가 접수되었습니다. 담당자가 확인하고 연락드리겠습니다.')}catch(e){$('copy').hidden=false;say('전송하지 못했습니다. 잠시 뒤 다시 누르시거나 031-252-7266으로 전화해 주세요. 적으신 내용은 그대로 있습니다.')}b.disabled=false;b.textContent='문의 보내기'});
+$('copy').onclick=()=>{const t=text(),ok=()=>say('복사했습니다. 메일이나 카카오톡에 붙여 넣으세요.');const old=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const r=document.execCommand('copy');a.remove();r?ok():say('복사할 수 없습니다. 031-252-7266으로 전화해 주세요.')};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}}
 </script>
 </body>
 </html>

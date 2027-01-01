@@ -24,6 +24,7 @@ h2{font-size:clamp(36px,6vw,84px)}
 :focus-visible{outline:3px solid var(--mint);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="fullpage.css">
 </head>
 <body>
 <style>
@@ -39,8 +40,7 @@ header a{text-decoration:none;display:flex;align-items:center;min-height:44px}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050201f2,#050201a6 24%,#05020100 54%)}
 .stage small{position:absolute;z-index:1;right:var(--g);bottom:16px;font-size:13px;color:#fff6f0c4}
 .fly{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
-.fly li{height:150vh;height:150svh;padding:0 var(--g)}
-.fly li:last-child{height:100vh;height:100svh}
+.fly li{height:100vh;height:100svh;padding:0 var(--g)}
 .fly li>div{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(60px,10vh,110px);text-shadow:0 0 34px #050201,0 0 10px #05020199}
 h1{font-size:clamp(58px,11vw,176px);line-height:.98}
 .fly h2{font-size:clamp(42px,7.6vw,122px);line-height:1.04;max-width:10em}
@@ -207,7 +207,7 @@ async function start(){
  const dust=buf(pts);gl.enableVertexAttribArray(0);gl.blendFunc(gl.ONE,gl.ONE);
  let q=Math.min(devicePixelRatio||1,1.6),cur=0,first=true,vis=true,lx=0,ly=0,gx=0,gy=0,last=0,slow=0,run=false;
  const size=()=>{const w=Math.round(stage.clientWidth*q),h=Math.round(stage.clientHeight*q);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}};
- const want=()=>{const r=dive.getBoundingClientRect(),h=stage.clientHeight;return Math.max(0,Math.min(K.length-1,-r.top/(h*1.5)))};
+ const want=()=>{const r=dive.getBoundingClientRect(),h=stage.clientHeight;return Math.max(0,Math.min(K.length-1,-r.top/h))};
  addEventListener('pointermove',e=>{gx=e.clientX/innerWidth*2-1;gy=1-e.clientY/innerHeight*2},{passive:true});
  function frame(ms){
   if(!vis){run=false;return}
@@ -249,5 +249,6 @@ if(!ENDPOINT){$('copy').hidden=false;say('메일 앱에서 보내기를 눌러�
 const b=$('send');b.disabled=true;b.textContent='보내는 중';say('');try{const d={site:E.site.value,ok:true};for(const k in L)d[k]=val(k);const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}),j=await r.json();if(!j.ok)throw 0;f.reset();$('copy').hidden=true;say('문의가 접수되었습니다. 담당자가 확인하고 연락드리겠습니다.')}catch(e){$('copy').hidden=false;say('전송하지 못했습니다. 잠시 뒤 다시 누르시거나 031-252-7266으로 전화해 주세요. 적으신 내용은 그대로 있습니다.')}b.disabled=false;b.textContent='문의 보내기'});
 $('copy').onclick=()=>{const t=text(),ok=()=>say('복사했습니다. 메일이나 카카오톡에 붙여 넣으세요.');const old=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const r=document.execCommand('copy');a.remove();r?ok():say('복사할 수 없습니다. 031-252-7266으로 전화해 주세요.')};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}}
 </script>
+<script src="fullpage.js"></script>
 </body>
 </html>
